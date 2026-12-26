@@ -1,0 +1,8 @@
+{
+  "id": "flows",
+  "kind": "concept",
+  "title": "M0.2 workflow swimlane map: stated practice, proposed behaviour, actors, handoffs and unresolved events",
+  "source": "docs/flows.md",
+  "requirements": ["workflow"],
+  "links": ["core"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "pricing-boundaries",
+  "kind": "concept",
+  "title": "Pricing boundaries evidence: minimum enforcement and rounding",
+  "source": "docs/pricing-boundaries.md",
+  "requirements": ["pricing", "precision", "goldens"],
+  "links": ["core"]
+}

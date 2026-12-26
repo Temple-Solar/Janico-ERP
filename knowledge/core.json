@@ -1,0 +1,8 @@
+{
+  "id": "core",
+  "kind": "concept",
+  "title": "Janico ERP engineering knowledge catalogue",
+  "source": "README.md",
+  "requirements": ["catalogue"],
+  "links": []
+}

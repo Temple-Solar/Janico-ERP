@@ -1,0 +1,8 @@
+{
+  "id": "numeric-inventory",
+  "kind": "concept",
+  "title": "Source-only financial field inventory from anonymised Firebird schema summary",
+  "source": "docs/numeric-inventory.md",
+  "requirements": ["catalogue", "graphGrowth"],
+  "links": ["core"]
+}

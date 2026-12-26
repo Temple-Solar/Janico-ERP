@@ -1,0 +1,8 @@
+{
+  "id": "projection",
+  "kind": "concept",
+  "title": "Offline catalogue projection contract",
+  "source": "tools/project.mjs",
+  "requirements": ["catalogue", "graphGrowth"],
+  "links": ["core"]
+}

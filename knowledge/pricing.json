@@ -1,0 +1,8 @@
+{
+  "id": "pricing",
+  "kind": "rule",
+  "title": "Pricing discovery rule map: eight tagged dimensions (rating, product, category, processing, flags, minimum, rounding, overlap); evidence cited, competing interpretations stated, matched legacy output requests deferred; no precedence, active minimum or rounding mode inferred",
+  "source": "docs/pricing.md",
+  "requirements": ["pricing", "legacy", "goldens", "precision", "review"],
+  "links": ["core", "pricing-bindings", "pricing-boundaries"]
+}

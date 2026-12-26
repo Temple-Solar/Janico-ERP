@@ -1,0 +1,8 @@
+{
+  "id": "stock",
+  "kind": "concept",
+  "title": "Stock-control classification evidence: proposed conservative threshold — controlled candidate needs explicit quantity, corroborating movement and checked expiry applicability together without conflict; catalogue-only needs affirmative non-control evidence; unknown by default and missing quantity is not explicit zero",
+  "source": "docs/stock.md",
+  "requirements": ["stock"],
+  "links": ["core"]
+}

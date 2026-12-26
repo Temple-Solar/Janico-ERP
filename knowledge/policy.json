@@ -1,0 +1,8 @@
+{
+  "id": "policy",
+  "kind": "decision",
+  "title": "D-POL-001: provisional architectural policy matrix for ten cross-cutting concerns, each with a named enforcement boundary and mandatory negative test; no storage scale, tax rule, discount precedence, stock classification, Sage mapping or cadence selected",
+  "source": "docs/policy.md",
+  "requirements": ["policies"],
+  "links": ["core", "precision", "pricing", "stock"]
+}

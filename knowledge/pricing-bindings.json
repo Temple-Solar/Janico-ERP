@@ -1,0 +1,8 @@
+{
+  "id": "pricing-bindings",
+  "kind": "concept",
+  "title": "Pricing evidence supplement: rating, flags and processing bindings",
+  "source": "docs/pricing-bindings.md",
+  "requirements": ["pricing", "legacy", "goldens"],
+  "links": ["core"]
+}

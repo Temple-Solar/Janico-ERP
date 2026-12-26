@@ -1,0 +1,8 @@
+{
+  "id": "precision",
+  "kind": "concept",
+  "title": "Numeric evidence profile for costs, prices, quantities, discounts and tax (M0.2 discovery, repaired with full §4 TADATA and STOCKDB column types)",
+  "source": "docs/precision.md",
+  "requirements": ["precision"],
+  "links": ["core", "numeric-inventory"]
+}

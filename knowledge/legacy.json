@@ -1,0 +1,8 @@
+{
+  "id": "legacy",
+  "kind": "concept",
+  "title": "Legacy Firebird two-copy schema and product identity discovery map (full §§1-7 coverage including populated vs 0-row tables and §6 triggers/procedures)",
+  "source": "docs/legacy.md",
+  "requirements": ["legacy", "catalogue"],
+  "links": ["core"]
+}

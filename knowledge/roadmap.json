@@ -1,0 +1,19 @@
+{
+  "id": "roadmap",
+  "kind": "concept",
+  "title": "Canonical M0-M6 gated production roadmap: M0-Close verification and full-schema discovery repair, M1 secure LAN stack foundation, M2 quotation vertical slice and 231k pricing benchmark, M3 orders and purchasing, M4 inventory ledger/fulfilment/invoicing/credits, M5 durable outbox/Sage reconciliation/CSV-IMAP/SMTP, M6 Firebird migration rehearsal and cutover; linked to ten-row walkthrough-register.md (W01-W10)",
+  "source": "docs/roadmap.md",
+  "requirements": ["roadmap", "review", "verification", "workflow"],
+  "links": [
+    "core",
+    "verify",
+    "policy",
+    "pricing",
+    "pricing-boundaries",
+    "precision",
+    "stock",
+    "sage",
+    "flows",
+    "walkthrough-register"
+  ]
+}

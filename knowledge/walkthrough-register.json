@@ -1,0 +1,8 @@
+{
+  "id": "walkthrough-register",
+  "kind": "concept",
+  "title": "M0 ten-row walkthrough evidence register: Missing evidence, proposed roles and blocked gates for flows.md requests 1-10",
+  "source": "docs/walkthrough-register.md",
+  "requirements": ["workflow"],
+  "links": ["flows"]
+}

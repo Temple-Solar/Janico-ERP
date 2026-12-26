@@ -1,0 +1,8 @@
+{
+  "id": "cases",
+  "kind": "rule",
+  "title": "Pricing probe case suite: ten compact language-neutral synthetic scenarios covering all ten tags (rating, product, category, processing, flags, minimum, rounding, overlap, vat, exempt) with competing rules and rounding boundaries; all proposed, expected and evidence null, each carrying an explicit redacted observation request",
+  "source": "fixtures/pricing.json",
+  "requirements": ["goldens", "pricing", "review"],
+  "links": ["core", "pricing", "precision", "pricing-bindings", "pricing-boundaries"]
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "rating-semantics-probe",
+    "tag": "rating",
+    "inputs": {
+      "scenario": "synthetic",
+      "rating_key": "SYN-RATING-A",
+      "rating_presence": "present-vs-absent",
+      "disccat": "SYN-DISCCAT-1",
+      "rule_table": "STOCKDB.STOCK_CAT_DISC / STOCKDB.STOCKITEMDISCOUNTS",
+      "discount_value": "SYN-DISCOUNT-PENDING",
+      "discount_unit": "pending-as-stored",
+      "unit_base_low": "10.000000",
+      "unit_base_high": "25.000000",
+      "qty_low": "1",
+      "qty_high": "3"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched redacted legacy tuples for CUSTOMERS.DISCOUNTRATING / DISCOUNTRATINGS.DISCCAT present vs absent against populated STOCK_CAT_DISC / STOCKITEMDISCOUNTS rows, varying list PRICE and QTY separately; report raw PRICE, EXVAT/CALCULATED_PRICE, DISC, DISCRATE, VAT and INCVAT as text with annotated units and provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "product-item-and-account-exception-probe",
+    "tag": "product",
+    "inputs": {
+      "scenario": "synthetic",
+      "prodcode": "SYN-PROD-1",
+      "subcatagoryid": "SYN-SUBCAT-1",
+      "stockitemdiscounts_row": "present-vs-absent",
+      "special_stock_discounts_row": "present-vs-absent",
+      "account_pseudonyms": ["SYN-ACCT-A", "SYN-ACCT-B"],
+      "unit_list_price": "10.000000",
+      "qty": "3"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched legacy tuples (PRICE, DISC, DISCRATE, EXVAT) for two accounts buying the same PRODCODE differing only in a populated STOCKDB.SPECIAL_STOCK_DISCOUNTS (CUSTID, PRODCODE) row vs fallback to STOCKDB.STOCKITEMDISCOUNTS (PRODCODE, DISCCAT); supply raw stored text values, annotated units and provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "category-rule-and-account-exception-probe",
+    "tag": "category",
+    "inputs": {
+      "scenario": "synthetic",
+      "subcatagoryid": "SYN-SUBCAT-1",
+      "stock_cat_disc_row": "present-vs-absent",
+      "s_cat_special_discounts_row": "present-vs-absent",
+      "outside_subcategory_control": "present",
+      "qty_in_stock": "NULL-or-zero-pending",
+      "account_pseudonyms": ["SYN-ACCT-A", "SYN-ACCT-B"],
+      "unit_list_price": "10.000000",
+      "qty": "3"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched legacy tuples for a basket with STOCKDB.STOCK_CAT_DISC (CATID, DISCCAT) present vs absent and two accounts differing only in a STOCKDB.S_CAT_SPECIAL_DISCOUNTS (ACCOUNT_REF, CATID) row; report whether QTY_IN_STOCK is NULL or zero, not its number; supply raw text values, annotated units and provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "processing-line-binding-probe",
+    "tag": "processing",
+    "inputs": {
+      "scenario": "synthetic",
+      "lineid": "SYN-LINE-1",
+      "transid": "SYN-TRANS-1",
+      "proc_cat_disc_rows": "SYN-PENDING (84 populated rows in STOCKDB.PROC_CAT_DISC; TADATA.PROCINVITEM and STOCKDB.GLASSOPS are 0 rows)",
+      "unit_list_price": "10.000000",
+      "qty": "3"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Confirm via M0.7 query and operator sign-off whether STOCKDB.PROC_CAT_DISC (84 rows), P_CAT_SPECIAL_DISCOUNTS (2 rows), or SPECIAL_PROC_DISCOUNTS (1 row) participate in any active quotes/invoices (given PROCINVITEM/GLASSOPS are 0 rows); if active, supply matched legacy line tuples, else mark processing discounts out of scope."
+  },
+  {
+    "id": "flags-override-actor-probe",
+    "tag": "flags",
+    "inputs": {
+      "scenario": "synthetic",
+      "transid": "SYN-TRANS-1",
+      "lineid": "SYN-LINE-1",
+      "transmods_mid": "SYN-MOD-1",
+      "modifiedby_actor": "SYN-ACTOR-X",
+      "invoicedetails_userid": "SYN-USER-X",
+      "users_userid": "SYN-USER-X",
+      "pricelistdetails_discset_flags": "ITEMDISCSET/CATDISCSET/CUSTDISCSET/SPECIAL_DISC_SET",
+      "unit_list_price": "10.000000",
+      "qty": "3"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Verify actor-binding overlap between TADATA.USERS.USERID (OVERRIDE_DISCOUNTS/OVERRIDE_PRICES flags), INVOICEDETAILS.USERID, and TRANSMODS.MODIFIEDBY, plus correlation of PRICELISTDETAILS.*DISCSET flags with populated discount rule tables; report redacted raw text values and provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "minimum-threshold-and-override-probe",
+    "tag": "minimum",
+    "inputs": {
+      "scenario": "synthetic",
+      "threshold_source": "STOCKDB.PRICELISTDETAILS.MIN_PRICE (DOUBLE, 0.0% null, 35,099 distinct)",
+      "threshold_t": "SYN-MIN-PRICE-PENDING",
+      "unconstrained_unit_low": "9.000000",
+      "unconstrained_unit_equal": "10.000000",
+      "unconstrained_unit_high": "11.000000",
+      "min_price_zero_or_below_cost_semantics": "pending-confirmation",
+      "rating_key": "SYN-RATING-A",
+      "qty": "3",
+      "actor_role": "SYN-ROLE-PENDING",
+      "manager_credentials": "SYN-CREDENTIAL-CHALLENGE-PENDING"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched legacy tuples in the same item/customer/date context for unconstrained unit price U below, at and above PRICELISTDETAILS.MIN_PRICE (T); report stored output compared against both U and T, override prompt/approval outcome, actor pseudonym, timestamp, and prevalence of MIN_PRICE = 0 or MIN_PRICE < COST_PRICE; supply raw stored text values with declared types and provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "rounding-half-penny-boundary-probe",
+    "tag": "rounding",
+    "inputs": {
+      "scenario": "synthetic",
+      "unit_list_price": "0.010000",
+      "unit_calculated_price": "0.005000",
+      "qty": "3",
+      "discount_rule_placeholder": "SYN-RULE-PENDING",
+      "line_net_boundary_1": "SYN-BOUNDARY-1",
+      "line_net_boundary_2": "SYN-BOUNDARY-2",
+      "vat_rate_placeholder": "SYN-VAT-RATE-PENDING"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Native-preserving redacted tuples for unit list (PRICE), discount (DISC/DISCRATE), line net (EXVAT/CALCULATED_PRICE), line VAT, INCVAT and document net/VAT/gross totals captured as raw stored text from Firebird DOUBLE/FLOAT columns; include half-penny boundary and two-line aggregation cases; do not pre-normalise or round; supply provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "overlap-competing-rules-probe",
+    "tag": "overlap",
+    "inputs": {
+      "scenario": "synthetic",
+      "rating_key": "SYN-RATING-A",
+      "account_pseudonym": "SYN-ACCT-A",
+      "prodcode": "SYN-PROD-1",
+      "subcatagoryid": "SYN-SUBCAT-1",
+      "special_stock_discounts_row": "present",
+      "stockitemdiscounts_row": "present",
+      "s_cat_special_discounts_row": "present",
+      "stock_cat_disc_row": "present",
+      "unit_list_price": "10.000000",
+      "qty": "3"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched legacy tuples (PRICE, DISC, DISCRATE, EXVAT) where two or more populated STOCKDB discount tables (SPECIAL_STOCK_DISCOUNTS, STOCKITEMDISCOUNTS, S_CAT_SPECIAL_DISCOUNTS, STOCK_CAT_DISC) match the same account/product/subcategory, showing which rule wins; supply raw stored text values with annotated units and provenance; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "vat-standard-rate-probe",
+    "tag": "vat",
+    "inputs": {
+      "scenario": "synthetic",
+      "vat_rate_placeholder": "SYN-VAT-RATE-PENDING",
+      "line_net_exvat": "10.000000",
+      "qty": "3",
+      "requested_line_vat": "observed VAT / INCVAT",
+      "requested_invoice_vat": "observed VATTOT",
+      "requested_invoice_gross": "observed INCVAT"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched redacted legacy tuples with raw stored INVOICEDETAILS.(EXVAT, CALCULATED_PRICE, VAT, INCVAT, TAXCODE, VATRATE) and INVOICE.(EXVAT, VATTOT, INCVAT, VATCODE, VATRATE) as text, plus tax-code/rate mapping for standard-rated UK GBP tickets; preserve NULL distinctly from absent."
+  },
+  {
+    "id": "vat-exempt-ticket-probe",
+    "tag": "exempt",
+    "inputs": {
+      "scenario": "synthetic",
+      "tax_code_placeholder": "SYN-TAXCODE-PENDING",
+      "exemption_flag_placeholder": "SYN-EXEMPT-MARKER-PENDING",
+      "vat_rate_placeholder": "SYN-VAT-RATE-PENDING",
+      "line_net_exvat": "10.000000",
+      "qty": "3",
+      "requested_invoice_vat": "observed VATTOT",
+      "requested_invoice_gross": "observed INCVAT"
+    },
+    "status": "proposed",
+    "expected": null,
+    "evidence": null,
+    "request": "Matched redacted legacy tuple for a VAT-exempt ticket: raw stored INVOICE.(VATCODE, VATRATE, VATTOT, INCVAT), INVOICEDETAILS.(TAXCODE, VATRATE, VAT, INCVAT), and CUSTOMERS.DEF_TAX_CODE as text with provenance; clarify whether exemption is identified by tax code, rate field or zero VAT alone; preserve NULL distinctly from absent."
+  }
+]

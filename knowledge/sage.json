@@ -1,0 +1,8 @@
+{
+  "id": "sage",
+  "kind": "concept",
+  "title": "Sage 50 LAN boundary and manual import discovery",
+  "source": "docs/sage.md",
+  "requirements": ["local"],
+  "links": ["core"]
+}

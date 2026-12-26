@@ -1,0 +1,8 @@
+{
+  "id": "verify",
+  "kind": "decision",
+  "title": "Verification readiness contract: offline Node 24 boundary, no JS financial oracle, and operator-enabled Python, PostgreSQL 18 and browser gates",
+  "source": "docs/verification.md",
+  "requirements": ["verification", "nojs", "local"],
+  "links": ["core"]
+}
